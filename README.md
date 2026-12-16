@@ -1,5 +1,10 @@
 # Recurring Task Tracking & Escalation Automation
 
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
+![Google Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-Automation-blue)
+![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Database-green)
+![Project](https://img.shields.io/badge/Project-Portfolio-purple)
+
 A Google Sheets and Google Apps Script-based automation system designed to manage recurring tasks, track employee submissions, monitor pending work, and escalate overdue tasks to management.
 
 ## Project Overview
@@ -44,36 +49,15 @@ https://drive.google.com/file/d/1KbO-68vjA--R5jmMXCQYsiCh77ffGdaH/view?usp=drive
 
 ## System Architecture
 
-```text
-Task Master (Google Sheets)
-          |
-          v
-   Task Cycle Tracking
-          |
-          v
-     Employee View
-          |
-          v
-   Google Form Submission
-          |
-          v
-  Apps Script Processing
-          |
-          v
-     Completion Log
-          |
-          v
-   Manager Dashboard
-          |
-          v
-   Pending Task Checker
-          |
-          v
-     Manager Alert
-          |
-          v
-  Leadership Escalation
-```
+flowchart TD
+    A[Task Master] --> B[Google Apps Script]
+    B --> C[Employee View]
+    C --> D[Google Form]
+    D --> E[Completion Processing]
+    E --> F[Completion Log]
+    E --> G[Manager Dashboard]
+    B --> H[Pending Alerts]
+    H --> I[Leadership Escalation]
 
 ## Google Sheets Structure
 
