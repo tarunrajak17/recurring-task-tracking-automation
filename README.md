@@ -49,15 +49,38 @@ https://drive.google.com/file/d/1KbO-68vjA--R5jmMXCQYsiCh77ffGdaH/view?usp=drive
 
 ## System Architecture
 
-flowchart TD
-    A[Task Master] --> B[Google Apps Script]
-    B --> C[Employee View]
-    C --> D[Google Form]
-    D --> E[Completion Processing]
-    E --> F[Completion Log]
-    E --> G[Manager Dashboard]
-    B --> H[Pending Alerts]
-    H --> I[Leadership Escalation]
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    A(["📋 Task Master<br/>Google Sheets"]) --> B["⚙️ Google Apps Script<br/>Automation Engine"]
+
+    B --> C["👨‍💻 Employee View"]
+    C --> D["📝 Google Form<br/>Task Completion Submission"]
+
+    D --> E{"🔍 Submission Validation"}
+
+    E -->|Valid| F["✅ Update Task Status"]
+    E -->|Duplicate / Invalid| G["🛑 Prevent Duplicate Entry"]
+
+    F --> H[("📊 Completion Log")]
+    F --> I["📈 Manager Dashboard"]
+
+    B --> J["⏰ Pending Task Monitor"]
+    J --> K["📧 Manager Alert"]
+    K --> L["🚨 Leadership Escalation"]
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef process fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef alert fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
+
+    class A,C,D input
+    class B,E,F,G,J process
+    class H,I output
+    class K,L alert
+```
+
 
 ## Google Sheets Structure
 
